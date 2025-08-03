@@ -1,0 +1,97 @@
+/* General body and container styling */
+body {
+  background-color: #f8f9fa;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.container {
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+/* Header/Navbar */
+.navbar {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.navbar-brand {
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  color: #fff !important;
+  transition: color 0.2s;
+}
+
+.nav-link:hover, .nav-link.active {
+  color:red !important;
+  text-decoration: underline;
+}
+
+/* Footer */
+footer {
+  background: #212529;
+  color: #fff;
+  padding: 24px 0 0 0;
+  margin-top: 40px;
+}
+
+footer a.text-white,
+footer button.btn-link.text-white {
+  color: #fff !important;
+  transition: color 0.2s;
+}
+
+footer a.text-white:hover,
+footer button.btn-link.text-white:hover {
+  color: red !important;
+  text-decoration: underline;
+}
+
+/* Card styling */
+.card {
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+/* Button styling */
+.btn, .btn-link {
+  background-color: #212529 !important;
+  color: #fff !important;
+  border: none !important;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn:active, .btn-link:active,
+.btn:focus, .btn-link:focus {
+  background-color: #dc3545 !important;
+  color: #fff !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.btn:hover, .btn-link:hover {
+  background-color: #343a40 !important;
+  color: red !important;
+}
+
+/* Modal styling */
+.modal-content {
+  border-radius: 10px;
+}
+
+/* Miscellaneous */
+.badge {
+  font-size: 0.95em;
+}
+
+.list-group-item {
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.form-control:focus {
+  border-color: #212529;
+  box-shadow: 0 0 0 0.2rem rgba(33,37,41,.25);
+}

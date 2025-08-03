@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customer View - Products</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      background: #f2f2f2;
+    }
+
+    aside {
+      width: 250px;
+      background-color: #343a40;
+      color: white;
+      height: 100vh;
+      padding: 1rem;
+    }
+
+    aside h2 {
+      font-size: 18px;
+      margin-bottom: 1rem;
+    }
+
+    select {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      border-radius: 5px;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 2rem;
+    }
+
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .product-card h3 {
+      margin: 0.5rem 0;
+    }
+
+    .price {
+      color: green;
+      font-weight: bold;
+    }
+
+    .discount {
+      color: red;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <h2>Select Shop</h2>
+    <select id="shopSelector" onchange="filterShop()">
+      <option value="">-- Choose Shop --</option>
+      <option value="Shop A">Shop A</option>
+      <option value="Shop B">Shop B</option>
+    </select>
+    <div id="shopDetails"></div>
+  </aside>
+
+  <div class="main-content">
+    <h2>Available Products</h2>
+    <div class="product-list" id="productList"></div>
+  </div>
+
+  <script>
+    const shops = {
+      "Shop A": {
+        products: [
+          { name: "Tyre 15 inch", price: 800, discount: "10% off" },
+          { name: "Tyre 17 inch", price: 1200 },
+        ],
+        services: ["Wheel alignment", "Tyre rotation"]
+      },
+      "Shop B": {
+        products: [
+          { name: "Tyre 16 inch", price: 900 },
+          { name: "Tyre 18 inch", price: 1500, discount: "5% off" },
+        ],
+        services: ["Balancing", "Nitrogen inflation"]
+      }
+    };
+
+    function filterShop() {
+      const selected = document.getElementById("shopSelector").value;
+      const listContainer = document.getElementById("productList");
+      const detailContainer = document.getElementById("shopDetails");
+
+      listContainer.innerHTML = "";
+      detailContainer.innerHTML = "";
+
+      if (selected && shops[selected]) {
+        const { products, services } = shops[selected];
+
+        detailContainer.innerHTML = `
+          <h3>Products</h3>
+          <ul>
+            ${products.map(p => `<li>${p.name} ${p.discount ? `(<span class='discount'>${p.discount}</span>)` : ""}</li>`).join('')}
+          </ul>
+          <h3>Services</h3>
+          <ul>
+            ${services.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+        `;
+
+        products.forEach(product => {
+          const card = document.createElement("div");
+          card.className = "product-card";
+          card.innerHTML = `
+            <h3>${product.name}</h3>
+            <p class="price">R${product.price}</p>
+            ${product.discount ? `<p class="discount">${product.discount}</p>` : ""}
+          `;
+          listContainer.appendChild(card);
+        });
+      }
+    }
+  </script>
+</body>
+</html>

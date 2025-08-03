@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home - Product Showcase</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <style>
+     body { 
+      background-image: url(images/pexels-peng-liu-45946-169677.jpg); 
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      
+    } 
+    .nav-link:hover,
+    .nav-link.active {
+      color: red !important;
+      text-decoration: underline;
+    }
+    .product-card {
+      border: 1px solid #ddd;
+      padding: 1rem;
+      border-radius: 8px;
+      background-color: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+      height: 100%;
+      transition: transform 0.2s ease;
+    }
+    .product-card:hover {
+      transform: scale(1.01);
+    }
+    .product-card img {
+      max-height: 180px;
+      object-fit: cover;
+      width: 100%;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      transition: transform 0.3s ease;
+    }
+    .product-card img:hover {
+      transform: scale(1.05);
+    }
+    .switch-form span {
+      color: blue;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="bg-dark text-white py-3 mb-0">
+    <div class="container d-flex justify-content-between align-items-center">
+      <h1 class="h4 mb-0">AUTOMOTIVE Ads&copy;</h1>
+      <span class="fw-light">Quality Products & Services</span>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="#">Home</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="shops.html">Shop Profiles</a></li>
+          <li class="nav-item"><a class="nav-link" href="track.html">Track Orders</a></li>
+          <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html"><i class="bi bi-cart3"></i></a></li>
+          <li class="nav-item"><a class="nav-link" id="loginBtn" style="cursor:pointer;">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero py-5 bg-white text-center"><style>
+    .hero {
+      background-image: url('images/pexels-peng-liu-45946-169677.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 4rem 0;
+      color: #fff;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+    }
+  </style>
+    <h1>Welcome to Our Product Store</h1>
+    <p>Find great products at unbeatable prices.</p>
+  </section>
+
+  <!-- Product List -->
+  <section class="container">
+    <div class="row" id="product-list"></div>
+  </section>
+
+
+  <section class="container my-4">
+  <h2 class="mb-4">Trending News: AIDC-EC</h2>
+  <div class="row g-4">
+    <!-- Card 1 -->
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="card h-100">
+        <div style="width:100%; height:160px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#f8f9fa;">
+          <img src="images/aidc3.avif" class="card-img-top" alt="AIDC-EC Skills Program" style="max-width:100%; max-height:160px; object-fit:cover;">
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">AIDC-EC Launches New Skills Program</h5>
+          <p class="card-text">The Automotive Industry Development Centre Eastern Cape (AIDC-EC) has launched a new skills development program to empower local youth and boost employment in the automotive sector.</p>
+          <a href="https://aidcec.co.za/" target="_blank" class="btn btn-outline-danger btn-sm">Read more</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="card h-100">
+        <div style="width:100%; height:160px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#f8f9fa;">
+          <img src="images/aidc2.webp" class="card-img-top" alt="AIDC-EC Supplier Development" style="max-width:100%; max-height:160px; object-fit:cover;">
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">AIDC-EC Supports Supplier Development</h5>
+          <p class="card-text">AIDC-EC continues to support local automotive suppliers with advanced training and technology upgrades, strengthening the Eastern Cape's position as a manufacturing hub.</p>
+          <a href="https://aidcec.co.za/" target="_blank" class="btn btn-outline-danger btn-sm">Read more</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="card h-100">
+        <div style="width:100%; height:160px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#f8f9fa;">
+          <img src="images/aidc1.jpg" class="card-img-top" alt="AIDC-EC Green Initiatives" style="max-width:100%; max-height:160px; object-fit:cover;">
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Green Initiatives in Automotive</h5>
+          <p class="card-text">AIDC-EC partners with industry leaders to promote green manufacturing and sustainability, introducing eco-friendly practices across the automotive value chain.</p>
+          <a href="https://aidcec.co.za/" target="_blank" class="btn btn-outline-danger btn-sm">Read more</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="card h-100">
+        <div style="width:100%; height:160px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#f8f9fa;">
+          <img src="images/aidc4.jpeg" class="card-img-top" alt="AIDC-EC Events" style="max-width:100%; max-height:160px; object-fit:cover;">
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">AIDC-EC Events & Networking</h5>
+          <p class="card-text">Stay updated with upcoming AIDC-EC events, workshops, and networking opportunities for automotive professionals and entrepreneurs in the Eastern Cape.</p>
+          <a href="https://aidcec.co.za/" target="_blank" class="btn btn-outline-danger btn-sm">Read more</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white mt-5">
+    <div class="container py-4 d-flex flex-column flex-md-row justify-content-between align-items-center">
+      <div class="mb-3 mb-md-0">
+        <a href="#" class="text-danger me-3"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="text-danger me-3"><i class="bi bi-twitter"></i></a>
+        <a href="#" class="text-danger me-3"><i class="bi bi-instagram"></i></a>
+      </div>
+      <div>
+        <button class="btn btn-link text-danger">Terms of Use</button>
+        <button class="btn btn-link text-danger">Privacy Policy</button>
+        <button class="btn btn-link text-danger">Contact Us</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login/Register Modal -->
+  <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Authentication</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="formContainer">
+          <!-- Dynamic form content goes here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JS Logic -->
+  <script>
+    const products = [
+      { name: "Plugs", price: 899, posted: "2025-07-20", discount: "10% off", image: "images/plugs.jpg" },
+      { name: "Windscreen Wiper", price: 5999, posted: "2025-07-28", image: "images/wipers.jpg" },
+      { name: "Bluetooth Speaker", price: 1299, posted: "2025-08-01", discount: "15% off", image: "images/speakr.jpg" },
+      { name: "Filter", price: 1799, posted: "2025-07-25", image: "images/filter.jpg" },
+      { name: "Gear Box", price: 12999, posted: "2025-08-05", image: "images/gear.jpg" },
+      { name: "Pedals", price: 4999, posted: "2025-08-10", discount: "20% off", image: "images/pads.jpg" },
+      { name: "Brake Pads", price: 799, posted: "2025-08-15", image: "images/pedals.jpg" },
+      { name: "Battery", price: 2499, posted: "2025-08-20", image: "images/battrey.jpg" }
+    ];
+
+    const productContainer = document.getElementById("product-list");
+    products.forEach(product => {
+      const card = document.createElement("div");
+      card.className = "col-md-3 col-sm-6 mb-4";
+      card.innerHTML = `
+        <div class="product-card h-100">
+          <img src="${product.image}" alt="${product.name}" />
+          <h5>${product.name}</h5>
+          <p class="price">R${product.price}</p>
+          <p>Posted: ${product.posted}</p>
+          ${product.discount ? `<p class="discount text-success fw-bold">${product.discount}</p>` : ""}
+        </div>
+      `;
+      productContainer.appendChild(card);
+    });
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      showLoginForm();
+      const modal = new bootstrap.Modal(document.getElementById("authModal"));
+      modal.show();
+    });
+
+    function showLoginForm() {
+      const formContainer = document.getElementById("formContainer");
+      formContainer.innerHTML = `
+        <h2 class="text-center">Login</h2>
+        <select id="roleSelect" class="form-select mb-2">
+          <option value="">Select Role</option>
+          <option value="manager">Manager</option>
+          <option value="delivery">Delivery Guy</option>
+          <option value="customer">Customer</option>
+        </select>
+        <input type="text" class="form-control mb-2" placeholder="Username" />
+        <input type="password" class="form-control mb-2" placeholder="Password" />
+        <button class="btn btn-primary w-100 mb-2" onclick="handleLogin()">Login</button>
+        <div class="text-center switch-form">Don't have an account? <span onclick="showRegisterForm()">Register</span></div>
+      `;
+    }
+
+    function showRegisterForm() {
+      const formContainer = document.getElementById("formContainer");
+      formContainer.innerHTML = `
+        <h2 class="text-center">Register</h2>
+        <select class="form-select mb-2">
+          <option value="">Select Role</option>
+          <option value="manager">Manager</option>
+          <option value="delivery">Delivery Guy</option>
+          <option value="customer">Customer</option>
+        </select>
+        <input type="text" class="form-control mb-2" placeholder="Full Name" />
+        <input type="email" class="form-control mb-2" placeholder="Email" />
+        <input type="text" class="form-control mb-2" placeholder="Username" />
+        <input type="password" class="form-control mb-2" placeholder="Password" />
+        <button class="btn btn-success w-100 mb-2" onclick="goToLoginAfterRegister()">Register</button>
+        <div class="text-center switch-form">Already have an account? <span onclick="showLoginForm()">Login</span></div>
+      `;
+    }
+
+    function goToLoginAfterRegister() {
+      alert("Registered successfully! Please login.");
+      showLoginForm();
+    }
+
+    function handleLogin() {
+      const role = document.getElementById("roleSelect").value;
+      if (role === "manager") {
+        showManagerDetailsForm();
+      } else if (role === "customer") {
+        window.location.href = "product.html";
+      } else if (role === "delivery") {
+        window.location.href = "delivery.html";
+      } else {
+        alert("Please select a role.");
+      }
+    }
+
+    function showManagerDetailsForm() {
+      const formContainer = document.getElementById("formContainer");
+      formContainer.innerHTML = `
+        <form class="needs-validation" novalidate>
+          <h2 class="mb-3 text-center">Manager Details</h2>
+          <input type="text" class="form-control mb-2" placeholder="Full Name" required />
+          <input type="email" class="form-control mb-2" placeholder="Email" required />
+          <input type="text" class="form-control mb-2" placeholder="Business Name" required />
+          <input type="text" class="form-control mb-2" placeholder="Business Address" required />
+          <label class="form-label">Upload Business Picture:</label>
+          <input type="file" class="form-control mb-2" accept="image/*" required />
+          <label class="form-label">Is your business registered?</label>
+          <select id="businessRegistered" class="form-select mb-2" onchange="handleBusinessRegistrationChange()" required>
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+          <div id="registrationSection"></div>
+          <button type="submit" class="btn btn-success w-100">Submit</button>
+        </form>
+      `;
+    }
+
+    function handleBusinessRegistrationChange() {
+      const select = document.getElementById("businessRegistered");
+      const section = document.getElementById("registrationSection");
+      if (select.value === "yes") {
+        section.innerHTML = `
+          <label class="form-label">Upload Proof of Registration:</label>
+          <input type="file" class="form-control mb-2" accept=".pdf,.jpg,.png" required />
+        `;
+      } else if (select.value === "no") {
+        section.innerHTML = `
+          <div class="alert alert-warning">
+            <p>Your business must be registered. Watch this tutorial to learn how:</p>
+            <div class="ratio ratio-16x9 mb-2">
+              <iframe src="https://www.youtube.com/embed/Qw1yKQwQp9k" title="Register Business in SA" allowfullscreen></iframe>
+            </div>
+            <a href="https://www.cipc.co.za/" target="_blank" class="btn btn-primary w-100">Register Online</a>
+          </div>
+        `;
+      } else {
+        section.innerHTML = "";
+      }
+    }
+
+    document.addEventListener("submit", function(e) {
+      if (e.target && e.target.classList.contains("needs-validation")) {
+        e.preventDefault();
+        alert("Submitted successfully.");
+        window.location.href = "manager-dashboard.html";
+      }
+    });
+  </script>
+</body>
+</html> 

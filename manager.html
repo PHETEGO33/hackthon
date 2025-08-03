@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home - Product Showcase</title>
+  
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <h2>AUTOMOTIVE Ads&copy;</h2>
+    </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a id="loginBtn">Login</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Welcome to Our Product Store</h1>
+    <p>Find great products at unbeatable prices.</p>
+  </section>
+
+  <section class="product-container" id="product-list">
+    <!-- Products will be added by JavaScript -->
+  </section>
+
+  <footer>
+    &copy; 2025 Our Store. All rights reserved.
+  </footer>
+
+  <div class="modal" id="authModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <div id="formContainer">
+        <!-- Forms injected here -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {
+        name: "Wireless Headphones",
+        price: 899,
+        posted: "2025-07-20",
+        discount: "10% off"
+      },
+      {
+        name: "Smartphone",
+        price: 5999,
+        posted: "2025-07-28"
+      },
+      {
+        name: "Bluetooth Speaker",
+        price: 1299,
+        posted: "2025-08-01",
+        discount: "15% off"
+      },
+      {
+        name: "Smart Watch",
+        price: 1799,
+        posted: "2025-07-25"
+      },
+    ];
+
+    const productContainer = document.getElementById("product-list");
+    const modal = document.getElementById("authModal");
+    const formContainer = document.getElementById("formContainer");
+
+    products.forEach(product => {
+      const card = document.createElement("div");
+      card.className = "product-card";
+      card.innerHTML = `
+        <h3>${product.name}</h3>
+        <p class="price">R${product.price}</p>
+        <p>Posted: ${product.posted}</p>
+        ${product.discount ? `<p class="discount">${product.discount}</p>` : ""}
+      `;
+      productContainer.appendChild(card);
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      showLoginForm();
+      modal.classList.add("show");
+    });
+
+    function closeModal() {
+      modal.classList.remove("show");
+      formContainer.innerHTML = ""; // Clear form on close
+    }
+
+    function showLoginForm() {
+      formContainer.innerHTML = `
+        <h2>Login</h2>
+        <select id="roleSelect" required>
+          <option value="">Select Role</option>
+          <option value="manager">Manager</option>
+          <option value="delivery">Delivery Guy</option>
+          <option value="customer">Customer</option>
+        </select>
+        <input type="text" id="username" placeholder="Username" />
+        <input type="password" id="password" placeholder="Password" />
+        <button id="loginSubmit">Login</button>
+        <div class="switch-form">Don't have an account? <span onclick="showRegisterForm()">Register</span></div>
+      `;
+
+      document.getElementById("loginSubmit").onclick = function(e) {
+        e.preventDefault();
+        const role = document.getElementById("roleSelect").value;
+        if (!role) {
+          alert("Please select a role");
+          return;
+        }
+        // Here, you can add your login validation logic
+        if (role === "manager") {
+          showManagerForm();
+        } else {
+          alert("Logged in as " + role);
+          closeModal();
+        }
+      };
+    }
+
+    function showRegisterForm() {
+      formContainer.innerHTML = `
+        <h2>Register</h2>
+        <select>
+          <option value="">Select Role</option>
+          <option value="manager">Manager</option>
+          <option value="delivery">Delivery Guy</option>
+          <option value="customer">Customer</option>
+        </select>
+        <input type="text" placeholder="Full Name" />
+        <input type="email" placeholder="Email" />
+        <input type="text" placeholder="Username" />
+        <input type="password" placeholder="Password" />
+        <button>Register</button>
+        <div class="switch-form">Already have an account? <span onclick="showLoginForm()">Login</span></div>
+      `;
+    }
+
+    function showManagerForm() {
+      formContainer.innerHTML = `
+        <h2>Manager Personal Details</h2>
+        <form id="managerForm">
+          <input type="text" placeholder="Full Name" />
+          <input type="email" placeholder="Email" />
+          <input type="tel" placeholder="Phone Number" />
+
+          <h3>Business Details</h3>
+          <input type="text" placeholder="Business Name" />
+          <textarea placeholder="Business Description" rows="3"></textarea>
+          <label>Upload Shop Picture:</label>
+          <input type="file" accept="image/*" />
+
+          <label>Is your business registered?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="registered" value="yes" onclick="showBusinessRegistered(true)" /> Yes</label>
+            <label><input type="radio" name="registered" value="no" onclick="showBusinessRegistered(false)" /> No</label>
+          </div>
+
+          <div id="registeredUpload" style="display:none; margin-top: 1rem;">
+            <label>Upload proof of business registration:</label>
+            <input type="file" accept=".pdf,.jpg,.jpeg,.png" />
+          </div>
+
+          <div id="registrationHelp" style="display:none; margin-top: 1rem;">
+            <h3>How to Register Your Business</h3>
+            <p>Registering your business makes it legal, helps open a bank account, apply for funding, and bid for tenders.</p>
+            <a href="https://www.bizportal.gov.za" target="_blank">Official Business Registration Portal</a>
+            <h4>Step-by-Step Guide (PDF)</h4>
+            <a href="your-doc-url.pdf" download>Download Registration Guide</a>
+            <h4>Video Tutorial</h4>
+            <iframe width="100%" height="220" src="https://www.youtube.com/embed/Tx2UydxBXIQ" frameborder="0" allowfullscreen></iframe>
+          </div>
+
+          <button type="submit" style="margin-top: 1rem;">Submit Application</button>
+        </form>
+      `;
+
+      document.getElementById("managerForm").onsubmit = function(e) {
+        e.preventDefault();
+        alert("Manager application submitted!");
+        closeModal();
+      };
+    }
+
+    function showBusinessRegistered(isRegistered) {
+      const helpDiv = document.getElementById("registrationHelp");
+      const uploadDiv = document.getElementById("registeredUpload");
+      if (!helpDiv || !uploadDiv) return;
+      if (isRegistered) {
+        helpDiv.style.display = "none";
+        uploadDiv.style.display = "block";
+      } else {
+        helpDiv.style.display = "block";
+        uploadDiv.style.display = "none";
+      }
+    }
+
+    window.onclick = function(event) {
+      if (event.target == modal) {
+        closeModal();
+      }
+    }
+  </script>
+
+</body>
+</html>

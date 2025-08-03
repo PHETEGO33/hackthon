@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manager Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+
+  <style>
+    body{
+        margin: 0;
+        padding: 0;
+    }
+    .btn-custom {
+      background-color: #000;
+      color: #fff;
+      border: none;
+    }
+
+    .btn-custom:hover {
+      background-color: #dc3545 !important;
+      color: #fff;
+    }
+ 
+  </style>
+</head>
+<body>
+  <header class="bg-dark text-white py-3 mb-0">
+    <div class="container d-flex justify-content-between align-items-center">
+      <h1 class="h4 mb-0">AUTOMOTIVE Ads&copy;</h1>
+      <span class="fw-light">Quality Products & Services</span>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="homee.html">Home</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto">
+          <!-- <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li> -->
+          <!-- <li class="nav-item"><a class="nav-link" href="shops.html">Shop Profiles</a></li> -->
+          <!-- <li class="nav-item"><a class="nav-link" href="track.html">Track Orders</a></li> -->
+          <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li> 
+          <li class="nav-item"><a class="nav-link" href="#">Create Business Profile</li>
+          <!-- <li class="nav-item"><a class="nav-link" href="cart.html"><i class="bi bi-cart3"></i></a></li>  -->
+          <!-- <li class="nav-item"><a class="nav-link" id="loginBtn" style="cursor:pointer;">Login</a></li> -->
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="container py-3">
+    <h2 class="mb-4 text-center">Manager Dashboard</h2>
+    <div class="row">
+      <!-- Product/Service Posting Section -->
+      <div class="col-lg-6 mb-4">
+        <div class="card shadow-sm">
+          <div class="card-header bg-success text-white">Post a Product</div>
+          <div class="card-body">
+            <form id="productForm">
+              <div class="mb-3">
+                <input type="text" class="form-control" placeholder="Product Name" id="productName" required>
+              </div>
+              <div class="mb-3">
+                <input type="number" class="form-control" placeholder="Price" id="productPrice" required>
+              </div>
+              <div class="mb-3">
+                <textarea class="form-control" placeholder="Description" id="productDesc" required></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Product Image</label>
+                <input type="file" class="form-control" id="productImage" accept="image/*" required>
+              </div>
+              <div class="mb-3">
+                <input type="text" class="form-control" placeholder="Discount Offer (optional)" id="productDiscount">
+              </div>
+              <button type="submit" class="btn btn-custom w-100">Post</button>
+            </form>
+          </div>
+        </div>
+        <div class="card mt-4 shadow-sm">
+          <div class="card-header bg-primary text-white">Your Products/Services</div>
+          <div class="card-body" id="postedProducts">
+            <p class="text-muted">No products posted yet.</p>
+          </div>
+        </div>
+    </section>
+
+      <!-- Ordered Items Section -->
+      <div class="col-lg-6 mb-4">
+        <div class="card shadow-sm">
+          <div class="card-header bg-info text-white">Ordered Items</div>
+          <div class="card-body">
+            <ul class="list-group" id="ordersList">
+              <li class="list-group-item">No orders yet.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service Posting Section -->
+    <div class="card mt-4 shadow-sm">
+      <div class="card-header bg-warning text-dark">Post a Service</div>
+      <div class="card-body">
+        <form id="serviceForm">
+          <div class="mb-3">
+            <input type="text" class="form-control" placeholder="Service Name" id="serviceName" required>
+          </div>
+          <div class="mb-3">
+            <input type="number" class="form-control" placeholder="Service Price" id="servicePrice" required>
+          </div>
+          <div class="mb-3">
+            <input type="text" class="form-control" placeholder="Location" id="serviceLocation" required>
+          </div>
+          <button type="submit" class="btn btn-custom w-100">Post Service</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Posted Services Section -->
+    <div class="card mt-4 shadow-sm">
+      <div class="card-header bg-secondary text-white">Your Services</div>
+      <div class="card-body" id="postedServices">
+        <p class="text-muted">No services posted yet.</p>
+      </div>
+    </div>
+
+    <!-- Appointments Section -->
+    <div class="card mt-4 shadow-sm">
+      <div class="card-header bg-info text-white">Manage Appointments</div>
+      <div class="card-body" id="appointmentsSection">
+        <p class="text-muted">No appointments scheduled yet.</p>
+      </div>
+    </div>
+
+    <!-- Customer Profiles Section -->
+    <div class="card mt-4 shadow-sm">
+      <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+        Customer Profiles
+        <button class="btn btn-custom btn-sm" id="viewCustomerProfilesBtn">View Profiles</button>
+      </div>
+      <div class="card-body" id="customerProfilesSection">
+        <p class="text-muted">No customer profiles available.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle (with Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JavaScript -->
+  <script>
+    const productForm = document.getElementById('productForm');
+    const postedProducts = document.getElementById('postedProducts');
+    let products = JSON.parse(localStorage.getItem('products')) || [];
+
+    productForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('productName').value;
+      const price = document.getElementById('productPrice').value;
+      const desc = document.getElementById('productDesc').value;
+      const discount = document.getElementById('productDiscount').value;
+      const imageInput = document.getElementById('productImage');
+      const imageFile = imageInput.files[0];
+
+      if (!imageFile) return;
+
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const imageUrl = event.target.result;
+        const product = { name, price, desc, discount, imageUrl };
+        products.push(product);
+        localStorage.setItem('products', JSON.stringify(products));
+        renderProducts();
+        productForm.reset();
+      };
+      reader.readAsDataURL(imageFile);
+    });
+
+    function renderProducts() {
+      if (products.length === 0) {
+        postedProducts.innerHTML = '<p class="text-muted">No products posted yet.</p>';
+        return;
+      }
+      postedProducts.innerHTML = '';
+      products.forEach(product => {
+        postedProducts.innerHTML += `
+          <div class="card mb-3">
+            <div class="row g-0">
+              <div class="col-md-4 d-flex align-items-center justify-content-center">
+                <img src="${product.imageUrl}" class="img-fluid rounded-start" alt="${product.name}" style="max-height:120px;">
+              </div>
+              <div class="col-md-8">
+                <div class="card-body">
+                  <h5 class="card-title">${product.name}</h5>
+                  <p class="card-text mb-1">${product.desc}</p>
+                  <p class="card-text mb-1"><strong>Price:</strong> R${product.price}</p>
+                  ${product.discount ? `<span class="badge bg-danger mb-2">${product.discount}</span>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    const serviceForm = document.getElementById('serviceForm');
+    const postedServices = document.getElementById('postedServices');
+    let services = JSON.parse(localStorage.getItem('services')) || [];
+
+    serviceForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('serviceName').value;
+      const price = document.getElementById('servicePrice').value;
+      const location = document.getElementById('serviceLocation').value;
+      const service = { name, price, location };
+      services.push(service);
+      localStorage.setItem('services', JSON.stringify(services));
+      renderServices();
+      serviceForm.reset();
+    });
+
+    function renderServices() {
+      if (services.length === 0) {
+        postedServices.innerHTML = '<p class="text-muted">No services posted yet.</p>';
+        return;
+      }
+      postedServices.innerHTML = '';
+      services.forEach(service => {
+        postedServices.innerHTML += `
+          <div class="card mb-2">
+            <div class="card-body">
+              <h6 class="card-title">${service.name}</h6>
+              <p class="card-text mb-1"><strong>Price:</strong> R${service.price}</p>
+              <p class="card-text mb-0"><strong>Location:</strong> ${service.location}</p>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    let appointments = JSON.parse(localStorage.getItem('appointments')) || [
+      { customer: "chrismas", service: "Brake Replacement", date: "2025-08-10", time: "10:00" }
+    ];
+    let customers = JSON.parse(localStorage.getItem('customers')) || [
+      { name: "Chrismas", email: "Xmas@gmail.com", phone: "012-345-6789" }
+    ];
+
+    function renderAppointments() {
+      const section = document.getElementById('appointmentsSection');
+      if (!appointments.length) {
+        section.innerHTML = '<p class="text-muted">No appointments scheduled yet.</p>';
+        return;
+      }
+      section.innerHTML = '';
+      appointments.forEach((app, idx) => {
+        section.innerHTML += `
+          <div class="card mb-2">
+            <div class="card-body">
+              <strong>Customer:</strong> ${app.customer}<br>
+              <strong>Service:</strong> ${app.service}<br>
+              <strong>Date:</strong> ${app.date}<br>
+              <strong>Time:</strong> ${app.time}<br>
+              ${app.status ? `<span class="badge bg-${app.status === 'Confirmed' ? 'success' : 'danger'} mb-2">${app.status}</span><br>` : ""}
+              ${app.rejectMessage ? `<div class="alert alert-danger mt-2 p-2"><strong>Manager Message:</strong> ${app.rejectMessage}</div>` : ""}
+              <div class="mt-2">
+                <button class="btn btn-custom btn-sm me-2" onclick="confirmAppointment(${idx})">Confirm</button>
+                <button class="btn btn-custom btn-sm" onclick="showRejectModal(${idx})">Reject</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    window.confirmAppointment = function(idx) {
+      appointments[idx].status = "Confirmed";
+      localStorage.setItem('appointments', JSON.stringify(appointments));
+      renderAppointments();
+      alert("Appointment confirmed!");
+    };
+
+    function showRejectModal(idx) {
+      const msg = prompt("Please write a message for rejection:");
+      if (msg) {
+        appointments[idx].status = "Rejected";
+        appointments[idx].rejectMessage = msg;
+        localStorage.setItem('appointments', JSON.stringify(appointments));
+        renderAppointments();
+        alert("Appointment rejected with message: " + msg);
+      }
+    }
+    window.showRejectModal = showRejectModal;
+
+    const viewCustomerProfilesBtn = document.getElementById('viewCustomerProfilesBtn');
+    const customerProfilesSection = document.getElementById('customerProfilesSection');
+    let profilesVisible = false;
+
+    viewCustomerProfilesBtn.addEventListener('click', function() {
+      profilesVisible = !profilesVisible;
+      if (profilesVisible) {
+        renderCustomerProfiles();
+        viewCustomerProfilesBtn.textContent = "Hide Profiles";
+      } else {
+        customerProfilesSection.innerHTML = '<p class="text-muted">No customer profiles available.</p>';
+        viewCustomerProfilesBtn.textContent = "View Profiles";
+      }
+    });
+
+    function renderCustomerProfiles() {
+      const section = document.getElementById('customerProfilesSection');
+      if (!customers.length) {
+        section.innerHTML = '<p class="text-muted">No customer profiles available.</p>';
+        return;
+      }
+      section.innerHTML = '';
+      customers.forEach(cust => {
+        section.innerHTML += `
+          <div class="card mb-2">
+            <div class="card-body">
+              <strong>Name:</strong> ${cust.name}<br>
+              <strong>Email:</strong> ${cust.email}<br>
+              <strong>Phone:</strong> ${cust.phone}
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Initial renders
+    renderProducts();
+    renderServices();
+    renderAppointments();
+    renderCustomerProfiles();
+    event.preventDefault();
+    
+  </script>
+
+  <footer class="bg-dark text-white mt-5">
+    <div class="container py-4 d-flex flex-column flex-md-row justify-content-between align-items-center">
+      <div class="mb-3 mb-md-0">
+        <a href="#" class="text-danger me-3"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="text-danger me-3"><i class="bi bi-twitter"></i></a>
+        <a href="#" class="text-danger me-3"><i class="bi bi-instagram"></i></a>
+      </div>
+      <div>
+        <button class="btn btn-link text-danger">Terms of Use</button>
+        <button class="btn btn-link text-danger">Privacy Policy</button>
+        <button class="btn btn-link text-danger">Contact Us</button>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

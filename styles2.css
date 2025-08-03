@@ -1,0 +1,140 @@
+/* General Body Background */
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  color: #fff;
+}
+
+/* Circuit Lines Animation */
+.circuit-line {
+  position: absolute;
+  width: 2px;
+  height: 100vh;
+  background: #00ffcc;
+  animation: moveLine 3s linear infinite;
+  opacity: 0.1;
+}
+
+@keyframes moveLine {
+  0% {
+    top: -100%;
+    opacity: 0.2;
+  }
+  100% {
+    top: 100%;
+    opacity: 0.1;
+  }
+}
+
+/* Random Dots Pulsing like Data Points */
+.dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: #00ffcc;
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.6);
+    opacity: 1;
+  }
+}
+
+/* Gear Animation for Automation Symbol */
+.gear {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border: 6px solid #00ffcc;
+  border-radius: 50%;
+  border-top-color: transparent;
+  border-right-color: transparent;
+  animation: rotateGear 4s linear infinite;
+}
+
+@keyframes rotateGear {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Responsive animation visuals: automotive + technology theme */
+
+.background-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Moving circuit lines */
+.circuit-line {
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background: rgba(0, 255, 204, 0.1);
+  animation: moveLines 10s linear infinite;
+}
+
+@keyframes moveLines {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* Dots for data pulses */
+.dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: rgba(0, 255, 204, 0.6);
+  border-radius: 50%;
+  animation: blink 3s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { transform: scale(1); opacity: 0.2; }
+  50% { transform: scale(1.5); opacity: 1; }
+}
+
+/* Animated gear (representing automotive mechanics) */
+.gear {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 6px solid rgba(0, 255, 204, 0.3);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: rotateGear 6s linear infinite;
+  bottom: 10%;
+  left: 5%;
+}
+
+@keyframes rotateGear {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+body {
+  padding-bottom: 80px; /* Ensures content doesn't hide footer */
+}
+

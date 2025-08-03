@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Track Orders</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="styles2.css">
+</head>
+<body class="bg-light">
+  <!-- Header -->
+  <header class="bg-dark text-white py-3 mb-0">
+    <div class="container d-flex justify-content-between align-items-center">
+      <h1 class="h4 mb-0">AUTOMOTIVE Ads&copy;</h1>
+      <span class="fw-light">Quality Products & Services</span>
+    </div>
+  </header>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="homee.html">Home</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+         
+          <li class="nav-item">
+            <a class="nav-link" href="service.html">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="shops.html">Shop Profiles</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="track.html">Track Orders</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="feedback.html">Feedback</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="cart.html">
+              <i class="bi bi-cart3"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container py-5">
+    <h2 class="mb-4 text-center">Track Your Orders</h2>
+    <form id="trackForm" class="card p-4 shadow-sm mx-auto mb-4" style="max-width:400px;">
+      <div class="mb-3">
+        <label class="form-label">Order Number</label>
+        <input type="text" class="form-control" id="orderNumber" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Track Order</button>
+    </form>
+    <div id="orderTracking"></div>
+  </div>
+  <footer class="bg-dark text-white mt-5">
+    <div class="container py-4 d-flex flex-column flex-md-row justify-content-between align-items-center">
+      <div class="mb-3 mb-md-0">
+        <a href="#" class="text-danger me-3" id="footer-facebook"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="text-danger me-3" id="footer-twitter"><i class="bi bi-twitter"></i></a>
+        <a href="#" class="text-danger me-3" id="footer-instagram"><i class="bi bi-instagram"></i></a>
+      </div>
+      <div>
+        <button class="btn btn-link text-danger" id="footer-terms">Terms of Use</button>
+        <button class="btn btn-link text-danger" id="footer-privacy">Privacy Policy</button>
+        <button class="btn btn-link text-danger" id="footer-contact">Contact Us</button>
+      </div>
+    </div>
+  </footer> 
+  <!-- Footer Info Modal -->
+  <div class="modal fade" id="footerInfoModal" tabindex="-1" aria-labelledby="footerInfoLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="footerInfoLabel"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="footerInfoBody"></div>
+      </div>
+    </div>
+  </div>
+  <!-- Circuit lines -->
+<div class="circuit-line" style="left: 10%;"></div>
+<div class="circuit-line" style="left: 30%; animation-delay: 1s;"></div>
+<div class="circuit-line" style="left: 50%; animation-delay: 2s;"></div>
+<div class="circuit-line" style="left: 70%; animation-delay: 3s;"></div>
+
+<!-- Data dots -->
+<div class="dot" style="top: 30%; left: 20%; animation-delay: 0.5s;"></div>
+<div class="dot" style="top: 50%; left: 40%; animation-delay: 1s;"></div>
+<div class="dot" style="top: 70%; left: 60%; animation-delay: 1.5s;"></div>
+
+<!-- Rotating gear -->
+<div class="gear"></div>
+
+  <script>
+    // Example order data for demonstration
+    const orders = [
+      { number: "ORD123", status: "Shipped", items: ["Wireless Headphones"], expected: "2025-08-05" },
+      { number: "ORD456", status: "Processing", items: ["Smartphone"], expected: "2025-08-07" }
+    ];
+
+    document.getElementById('trackForm').onsubmit = function(e) {
+      e.preventDefault();
+      const input = document.getElementById('orderNumber').value.trim();
+      const order = orders.find(o => o.number === input);
+      const trackingDiv = document.getElementById('orderTracking');
+      if (order) {
+        trackingDiv.innerHTML = `
+          <div class="alert alert-success">
+            <strong>Status:</strong> ${order.status}<br>
+            <strong>Items:</strong> ${order.items.join(", ")}<br>
+            <strong>Expected Delivery:</strong> ${order.expected}
+          </div>
+        `;
+      } else {
+        trackingDiv.innerHTML = `
+          <div class="alert alert-danger">
+            Order not found. Please check your order number.
+          </div>
+        `;
+      }
+    };
+
+    // Footer info modal logic
+    const footerInfoModal = new bootstrap.Modal(document.getElementById('footerInfoModal'));
+    document.getElementById('footer-terms').onclick = function() {
+      document.getElementById('footerInfoLabel').textContent = "Terms of Use";
+      document.getElementById('footerInfoBody').innerHTML = "By using this website, you agree to our terms and conditions. Please read them carefully before using our services.";
+      footerInfoModal.show();
+    };
+    document.getElementById('footer-privacy').onclick = function() {
+      document.getElementById('footerInfoLabel').textContent = "Privacy Policy";
+      document.getElementById('footerInfoBody').innerHTML = "We respect your privacy. Your personal information will be kept confidential and will not be shared with third parties.";
+      footerInfoModal.show();
+    };
+    document.getElementById('footer-contact').onclick = function() {
+      document.getElementById('footerInfoLabel').textContent = "Contact Us";
+      document.getElementById('footerInfoBody').innerHTML = "For any inquiries, please email us at support@ourstore.com or call 012-345-6789.";
+      footerInfoModal.show();
+    };
+    document.getElementById('footer-facebook').onclick = function(e) {
+      e.preventDefault();
+      document.getElementById('footerInfoLabel').textContent = "Facebook";
+      document.getElementById('footerInfoBody').innerHTML = "Visit our Facebook page for updates and promotions!";
+      footerInfoModal.show();
+    };
+    document.getElementById('footer-twitter').onclick = function(e) {
+      e.preventDefault();
+      document.getElementById('footerInfoLabel').textContent = "Twitter";
+      document.getElementById('footerInfoBody').innerHTML = "Follow us on Twitter for the latest news!";
+      footerInfoModal.show();
+    };
+    document.getElementById('footer-instagram').onclick = function(e) {
+      e.preventDefault();
+      document.getElementById('footerInfoLabel').textContent = "Instagram";
+      document.getElementById('footerInfoBody').innerHTML = "Check out our Instagram for photos and stories!";
+      footerInfoModal.show();
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
